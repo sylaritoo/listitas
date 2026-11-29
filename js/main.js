@@ -38,10 +38,6 @@ inputLista.addEventListener('keydown', function (event) {
 
 establecerTareas(cargarTareas());
 
-tareas.forEach(function (tarea) {
-    mostrarTarea(tarea);
-});
-
 establecerListas(cargarListas());
 
 listas.forEach(function (lista) {

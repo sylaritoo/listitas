@@ -1,4 +1,4 @@
-import { tareas, actualizarTareas } from './state.js';
+import { tareas, actualizarTareas, listaSeleccionadaId } from './state.js';
 import { guardarTareas } from './storage.js';
 
 const listaTareas = document.getElementById('lista');
@@ -49,19 +49,40 @@ function eliminarTarea(event) {
     event.currentTarget.parentElement.remove();
 }
 
+export function limpiarTareas() {
+    listaTareas.innerHTML = '';
+}
+
 export function agregarTarea(inputTarea) {
     if (inputTarea.value.trim() === '') {
+        return;
+    }
+
+    if (listaSeleccionadaId === null) {
         return;
     }
 
     const nuevaTarea = {
         id: Date.now(),
         texto: inputTarea.value.trim(),
-        completada: false
+        completada: false,
+        listaId: listaSeleccionadaId,
     };
 
     mostrarTarea(nuevaTarea);
     tareas.push(nuevaTarea);
     guardarTareas(tareas);
     inputTarea.value = '';
+}
+
+export function mostrarTareasDeLista(idLista) {
+    listaTareas.innerHTML = '';
+
+    const tareasDeLaLista = tareas.filter(function (tarea) {
+        return tarea.listaId === idLista;
+    });
+
+    tareasDeLaLista.forEach(function (tarea) {
+        mostrarTarea(tarea)
+    });
 }
