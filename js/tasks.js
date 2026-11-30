@@ -7,9 +7,16 @@ export function mostrarTarea(tarea) {
 
     const tareasRecordadas = document.createElement('li');
     const botonEliminar = document.createElement('button');
+    const botonOpciones = document.createElement('button');
+    const menuOpciones = document.createElement('div');
+    const botonEditar = document.createElement('button');
+    const textoTarea = document.createElement('span');
 
-    tareasRecordadas.textContent = tarea.texto;
+    menuOpciones.classList.add('oculto');
+    botonOpciones.textContent = '⁝'
     botonEliminar.textContent = 'Eliminar';
+    botonEditar.textContent = 'Editar';
+    textoTarea.textContent = tarea.texto;
     tareasRecordadas.dataset.id = tarea.id;
     if (tarea.completada === true) {
         tareasRecordadas.classList.add('completada')
@@ -17,8 +24,41 @@ export function mostrarTarea(tarea) {
 
     botonEliminar.addEventListener('click', eliminarTarea);
     tareasRecordadas.addEventListener('click', completarTarea);
+    botonOpciones.addEventListener('click', function (event) {
+        event.stopPropagation();
+        menuOpciones.classList.toggle('oculto');
+    });
 
-    tareasRecordadas.appendChild(botonEliminar);
+    botonEditar.addEventListener('click', function (event) {
+        event.stopPropagation();
+        const inputEditar = document.createElement('input');
+        inputEditar.value = tarea.texto;
+        inputEditar.addEventListener('click', function (event) {
+            event.stopPropagation();
+        });
+        textoTarea.replaceWith(inputEditar)
+
+        const botonGuardar = document.createElement('button');
+        botonGuardar.textContent = 'Guardar';
+        tareasRecordadas.appendChild(botonGuardar);
+        botonGuardar.addEventListener('click', function (event) {
+            event.stopPropagation();
+            if (inputEditar.value.trim() === '') {
+                return;
+            }
+            tarea.texto = inputEditar.value.trim();
+            guardarTareas(tareas);
+            textoTarea.textContent = tarea.texto;
+            inputEditar.replaceWith(textoTarea);
+            botonGuardar.remove();
+        });
+    });
+
+    tareasRecordadas.appendChild(textoTarea);
+    menuOpciones.appendChild(botonEditar);
+    menuOpciones.appendChild(botonEliminar);
+    tareasRecordadas.appendChild(botonOpciones);
+    tareasRecordadas.appendChild(menuOpciones)
     listaTareas.appendChild(tareasRecordadas);
 }
 

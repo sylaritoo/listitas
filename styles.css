@@ -1,3 +1,7 @@
 .completada {
     text-decoration: line-through;
 }
+
+.oculto {
+    display: none;
+}
