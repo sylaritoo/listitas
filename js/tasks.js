@@ -31,6 +31,7 @@ export function mostrarTarea(tarea) {
 
     botonEditar.addEventListener('click', function (event) {
         event.stopPropagation();
+        botonEditar.disabled = true;
         const inputEditar = document.createElement('input');
         inputEditar.value = tarea.texto;
         inputEditar.addEventListener('click', function (event) {
@@ -51,6 +52,7 @@ export function mostrarTarea(tarea) {
             textoTarea.textContent = tarea.texto;
             inputEditar.replaceWith(textoTarea);
             botonGuardar.remove();
+            botonEditar.disabled = false;
         });
     });
 

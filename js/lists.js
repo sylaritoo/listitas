@@ -7,20 +7,63 @@ const listaListas = document.getElementById('listas');
 export function mostrarLista(lista) {
 
     const listasRecordadas = document.createElement('li');
-    listasRecordadas.dataset.id = lista.id;
     const botonEliminarListas = document.createElement('button')
+    const botonOpciones = document.createElement('button');
+    const botonEditar = document.createElement('button');
+    const menuOpciones = document.createElement('div');
+    const textoLista = document.createElement('span');
 
-    listasRecordadas.textContent = lista.nombre;
-    listaListas.appendChild(listasRecordadas);
+    menuOpciones.classList.add('oculto');
+    listasRecordadas.dataset.id = lista.id;
+    textoLista.textContent = lista.nombre;
+    botonEliminarListas.textContent = 'Eliminar';
+    botonOpciones.textContent = '⁝';
+    botonEditar.textContent = 'Editar';
     listasRecordadas.addEventListener('click', function () {
         seleccionarLista(lista.id)
         mostrarTareasDeLista(lista.id)
     });
-
     botonEliminarListas.addEventListener('click', eliminarLista);
 
-    botonEliminarListas.textContent = 'Eliminar'
-    listasRecordadas.appendChild(botonEliminarListas);
+    botonOpciones.addEventListener('click', function (event) {
+        event.stopPropagation();
+        menuOpciones.classList.toggle('oculto');
+    });
+
+    botonEditar.addEventListener('click', function (event) {
+        event.stopPropagation();
+        botonEditar.disabled = true;
+        const inputEditar = document.createElement('input');
+        inputEditar.value = lista.nombre;
+        inputEditar.addEventListener('click', function (event) {
+            event.stopPropagation();
+
+        });
+        textoLista.replaceWith(inputEditar)
+
+        const botonGuardar = document.createElement('button');
+        botonGuardar.textContent = 'Guardar';
+        listasRecordadas.appendChild(botonGuardar);
+        botonGuardar.addEventListener('click', function (event) {
+            event.stopPropagation();
+            if (inputEditar.value.trim() === '') {
+                return;
+            }
+            lista.nombre = inputEditar.value.trim();
+            guardarListas(listas);
+            textoLista.textContent = lista.nombre;
+            inputEditar.replaceWith(textoLista);
+            botonGuardar.remove();
+            botonEditar.disabled = false;
+        });
+    });
+
+    listaListas.appendChild(listasRecordadas);
+    listasRecordadas.appendChild(textoLista);
+    listasRecordadas.appendChild(botonOpciones);
+    menuOpciones.appendChild(botonEliminarListas);
+    menuOpciones.appendChild(botonEditar);
+    listasRecordadas.appendChild(menuOpciones);
 }
 
 function eliminarLista(event) {
@@ -37,9 +80,9 @@ function eliminarLista(event) {
     });
 
     if (listaSeleccionadaId === idLista) {
-            seleccionarLista(null)
-            limpiarTareas()
-        }
+        seleccionarLista(null)
+        limpiarTareas()
+    }
 
     actualizarTareas(tareasActualizadas);
     guardarTareas(tareasActualizadas);
