@@ -142,7 +142,7 @@ function completarTarea(event) {
 function eliminarTarea(event) {
     event.stopPropagation();
 
-    const idTarea = Number(event.currentTarget.parentElement.dataset.id);
+    const idTarea = Number(event.currentTarget.closest('li').dataset.id);
     const tareasActualizadas = tareas.filter(function (tarea) {
         return tarea.id !== idTarea;
     });
@@ -150,7 +150,7 @@ function eliminarTarea(event) {
     actualizarTareas(tareasActualizadas);
     guardarTareas(tareasActualizadas);
 
-    event.currentTarget.parentElement.remove();
+    event.currentTarget.closest('li').remove();
 }
 
 export function limpiarTareas() {

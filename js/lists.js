@@ -69,7 +69,7 @@ export function mostrarLista(lista) {
 function eliminarLista(event) {
     event.stopPropagation();
 
-    const idLista = Number(event.currentTarget.parentElement.dataset.id);
+    const idLista = Number(event.currentTarget.closest('li').dataset.id);
     const listasActualizadas = listas.filter(function (lista) {
         return lista.id !== idLista;
     });
@@ -90,7 +90,7 @@ function eliminarLista(event) {
     actualizarListas(listasActualizadas);
     guardarListas(listasActualizadas);
 
-    event.currentTarget.parentElement.remove();
+    event.currentTarget.closest('li').remove();
 }
 
 export function crearLista(inputLista) {
