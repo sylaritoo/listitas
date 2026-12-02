@@ -5,3 +5,11 @@
 .oculto {
     display: none;
 }
+
+.arrastrando {
+    opacity: 0.5;
+}
+
+li {
+    user-select: none;
+}

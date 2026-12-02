@@ -2,6 +2,7 @@ import { tareas, actualizarTareas, listaSeleccionadaId } from './state.js';
 import { guardarTareas } from './storage.js';
 
 const listaTareas = document.getElementById('lista');
+let tareaArrastrada = null;
 
 export function mostrarTarea(tarea) {
 
@@ -56,6 +57,12 @@ export function mostrarTarea(tarea) {
         });
     });
 
+    tareasRecordadas.addEventListener('pointerdown', function (event) {
+        event.stopPropagation();
+        tareaArrastrada = tareasRecordadas;
+        tareaArrastrada.classList.add('arrastrando');
+    });
+
     tareasRecordadas.appendChild(textoTarea);
     menuOpciones.appendChild(botonEditar);
     menuOpciones.appendChild(botonEliminar);
@@ -63,6 +70,61 @@ export function mostrarTarea(tarea) {
     tareasRecordadas.appendChild(menuOpciones)
     listaTareas.appendChild(tareasRecordadas);
 }
+
+document.addEventListener('pointermove', function (event) {
+    if (tareaArrastrada === null) {
+        return;
+    }
+    let posicionEncontrada = false
+    for (const tarea of listaTareas.children) {
+        if (tarea === tareaArrastrada) {
+            continue;
+        }
+        const rectangulo = tarea.getBoundingClientRect()
+        const mitad = (rectangulo.top + rectangulo.bottom) / 2;
+
+        if (event.clientY < mitad) {
+            listaTareas.insertBefore(tareaArrastrada, tarea);
+            posicionEncontrada = true;
+            break;
+        }
+    }
+    if (posicionEncontrada === false) {
+        listaTareas.appendChild(tareaArrastrada);
+    }
+});
+
+document.addEventListener('pointerup', function (event) {
+    if (tareaArrastrada === null) {
+        return;
+    }
+    tareaArrastrada.classList.remove('arrastrando');
+    const ordenIds = Array.from(listaTareas.children).map(function (tarea) {
+        return Number(tarea.dataset.id);
+    });
+
+    const tareasOrdenadas = ordenIds.map(function (id) {
+        return tareas.find(function (tarea) {
+            return tarea.id === id;
+        });
+    });
+
+    let indiceTareaOrdenada = 0
+
+    const tareasReordenadas = tareas.map(function (tarea) {
+        if (tarea.listaId === listaSeleccionadaId) {
+            tareasOrdenadas[indiceTareaOrdenada]
+            indiceTareaOrdenada += 1
+            return tareasOrdenadas[indiceTareaOrdenada - 1]
+        } else {
+            return tarea
+        }
+    });
+
+    actualizarTareas(tareasReordenadas);
+    guardarTareas(tareasReordenadas);
+    tareaArrastrada = null;
+});
 
 function completarTarea(event) {
     event.currentTarget.classList.toggle('completada');
