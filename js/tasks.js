@@ -4,6 +4,7 @@ import { guardarTareas } from './storage.js';
 const listaTareas = document.getElementById('lista');
 let tareaArrastrada = null;
 let temporizadorArrastre = null;
+let movimientos = 0;
 
 export function mostrarTarea(tarea) {
 
@@ -75,16 +76,41 @@ export function mostrarTarea(tarea) {
 }
 
 document.addEventListener('pointermove', function (event) {
+    movimientos++;
+
+    let indicador = document.getElementById('indicadorDebug');
+
+    if (!indicador) {
+        indicador = document.createElement('div');
+        indicador.id = 'indicadorDebug';
+
+        indicador.style.position = 'fixed';
+        indicador.style.top = '10px';
+        indicador.style.right = '10px';
+        indicador.style.zIndex = '99999';
+        indicador.style.background = 'black';
+        indicador.style.color = 'white';
+        indicador.style.padding = '12px';
+        indicador.style.borderRadius = '8px';
+
+        document.body.appendChild(indicador);
+    }
+
+    indicador.textContent = `Movimientos: ${movimientos} | Puntero: ${event.pointerType}`;
+
     if (tareaArrastrada === null) {
         clearTimeout(temporizadorArrastre);
         return;
     }
-    let posicionEncontrada = false
+
+    let posicionEncontrada = false;
+
     for (const tarea of listaTareas.children) {
         if (tarea === tareaArrastrada) {
             continue;
         }
-        const rectangulo = tarea.getBoundingClientRect()
+
+        const rectangulo = tarea.getBoundingClientRect();
         const mitad = (rectangulo.top + rectangulo.bottom) / 2;
 
         if (event.clientY < mitad) {
@@ -93,6 +119,7 @@ document.addEventListener('pointermove', function (event) {
             break;
         }
     }
+
     if (posicionEncontrada === false) {
         listaTareas.appendChild(tareaArrastrada);
     }
