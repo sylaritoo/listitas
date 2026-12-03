@@ -3,6 +3,7 @@ import { guardarTareas } from './storage.js';
 
 const listaTareas = document.getElementById('lista');
 let tareaArrastrada = null;
+let temporizadorArrastre = null;
 
 export function mostrarTarea(tarea) {
 
@@ -59,8 +60,10 @@ export function mostrarTarea(tarea) {
 
     tareasRecordadas.addEventListener('pointerdown', function (event) {
         event.stopPropagation();
-        tareaArrastrada = tareasRecordadas;
-        tareaArrastrada.classList.add('arrastrando');
+        temporizadorArrastre = setTimeout(function () {
+            tareaArrastrada = tareasRecordadas;
+            tareaArrastrada.classList.add('arrastrando');
+        }, 500);
     });
 
     tareasRecordadas.appendChild(textoTarea);
@@ -73,6 +76,7 @@ export function mostrarTarea(tarea) {
 
 document.addEventListener('pointermove', function (event) {
     if (tareaArrastrada === null) {
+        clearTimeout(temporizadorArrastre);
         return;
     }
     let posicionEncontrada = false
@@ -95,6 +99,7 @@ document.addEventListener('pointermove', function (event) {
 });
 
 document.addEventListener('pointerup', function (event) {
+    clearTimeout(temporizadorArrastre);
     if (tareaArrastrada === null) {
         return;
     }
