@@ -1,11 +1,16 @@
+// IMPORTACIONES ======================================================================================
 import { tareas, actualizarTareas, listaSeleccionadaId } from './state.js';
 import { guardarTareas } from './storage.js';
 
+// VARIABLES ============================================================================================
 const listaTareas = document.getElementById('lista');
+const seleccionPrioridad = document.getElementById('prioridad');
+const creacionTareas = document.getElementById('creacionDeTareas');
 let tareaArrastrada = null;
 let temporizadorArrastre = null;
 let movimientos = 0;
 
+// FUNCION MOSTRAR TAREA ==========================================================================================
 export function mostrarTarea(tarea) {
 
     const tareasRecordadas = document.createElement('li');
@@ -14,13 +19,30 @@ export function mostrarTarea(tarea) {
     const menuOpciones = document.createElement('div');
     const botonEditar = document.createElement('button');
     const textoTarea = document.createElement('span');
+    const botonPrioridad = document.createElement('button');
+    const menuPrioridades = document.createElement('div');
+    const botonPrioridadNula = document.createElement('button');
+    const botonPrioridadAlta = document.createElement('button');
+    const botonPrioridadMedia = document.createElement('button');
+    const botonPrioridadBaja = document.createElement('button');
 
+    if (tarea.prioridad) {
+        textoTarea.classList.add(tarea.prioridad);
+    }
+
+    botonPrioridadNula.textContent = 'Sin prioridad';
+    botonPrioridadAlta.textContent = 'Alta';
+    botonPrioridadMedia.textContent = 'Media';
+    botonPrioridadBaja.textContent = 'Baja';
+    botonPrioridad.textContent = 'Cambiar Prioridad';
     menuOpciones.classList.add('oculto');
+    menuPrioridades.classList.add('oculto');
     botonOpciones.textContent = '⁝'
     botonEliminar.textContent = 'Eliminar';
     botonEditar.textContent = 'Editar';
     textoTarea.textContent = tarea.texto;
     tareasRecordadas.dataset.id = tarea.id;
+
     if (tarea.completada === true) {
         tareasRecordadas.classList.add('completada')
     }
@@ -67,14 +89,61 @@ export function mostrarTarea(tarea) {
         }, 500);
     });
 
+    botonPrioridad.addEventListener('click', function (event) {
+        event.stopPropagation();
+        menuPrioridades.classList.toggle('oculto');
+    });
+    botonPrioridadNula.addEventListener('click', function (event) {
+        event.stopPropagation();
+        tarea.prioridad = null;
+        textoTarea.classList.remove('alta', 'media', 'baja');
+        guardarTareas(tareas);
+        menuPrioridades.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
+    });
+    botonPrioridadAlta.addEventListener('click', function (event) {
+        event.stopPropagation();
+        tarea.prioridad = 'alta';
+        textoTarea.classList.remove('media', 'baja');
+        textoTarea.classList.add('alta');
+        guardarTareas(tareas);
+        menuPrioridades.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
+    });
+    botonPrioridadMedia.addEventListener('click', function (event) {
+        event.stopPropagation();
+        tarea.prioridad = 'media';
+        textoTarea.classList.remove('alta', 'baja');
+        textoTarea.classList.add('media');
+        guardarTareas(tareas);
+        menuPrioridades.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
+    });
+    botonPrioridadBaja.addEventListener('click', function (event) {
+        event.stopPropagation();
+        tarea.prioridad = 'baja';
+        textoTarea.classList.remove('alta', 'media');
+        textoTarea.classList.add('baja');
+        guardarTareas(tareas);
+        menuPrioridades.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
+    });
+
     tareasRecordadas.appendChild(textoTarea);
     menuOpciones.appendChild(botonEditar);
     menuOpciones.appendChild(botonEliminar);
+    menuOpciones.appendChild(botonPrioridad);
     tareasRecordadas.appendChild(botonOpciones);
     tareasRecordadas.appendChild(menuOpciones)
     listaTareas.appendChild(tareasRecordadas);
+    menuOpciones.appendChild(menuPrioridades);
+    menuPrioridades.appendChild(botonPrioridadNula);
+    menuPrioridades.appendChild(botonPrioridadAlta);
+    menuPrioridades.appendChild(botonPrioridadMedia);
+    menuPrioridades.appendChild(botonPrioridadBaja);
 }
 
+// ARRASTRAR Y REORDENAR TAREAS ==========================================================================================
 document.addEventListener('pointermove', function (event) {
     console.log('pointermove funciona');
     if (tareaArrastrada === null) {
@@ -133,6 +202,7 @@ document.addEventListener('pointerup', function (event) {
     tareaArrastrada = null;
 });
 
+// FUNCION COMPLETAR TAREA ==========================================================================================
 function completarTarea(event) {
     event.currentTarget.classList.toggle('completada');
 
@@ -146,6 +216,7 @@ function completarTarea(event) {
     guardarTareas(tareas);
 }
 
+// FUNCION ELIMINAR TAREA ==========================================================================================
 function eliminarTarea(event) {
     event.stopPropagation();
 
@@ -160,10 +231,12 @@ function eliminarTarea(event) {
     event.currentTarget.closest('li').remove();
 }
 
+// FUNCION LIMPIAR TAREAS ==========================================================================================
 export function limpiarTareas() {
     listaTareas.innerHTML = '';
 }
 
+// FUNCION AGREGAR TAREA ==========================================================================================
 export function agregarTarea(inputTarea) {
     if (inputTarea.value.trim() === '') {
         return;
@@ -173,19 +246,28 @@ export function agregarTarea(inputTarea) {
         return;
     }
 
+    let prioridadSeleccionada = seleccionPrioridad.value;
+    if (prioridadSeleccionada === "") {
+        prioridadSeleccionada = null;
+    }
+
     const nuevaTarea = {
         id: Date.now(),
         texto: inputTarea.value.trim(),
         completada: false,
         listaId: listaSeleccionadaId,
+        prioridad: prioridadSeleccionada
     };
 
     mostrarTarea(nuevaTarea);
     tareas.push(nuevaTarea);
     guardarTareas(tareas);
     inputTarea.value = '';
+    seleccionPrioridad.classList.add('oculto');
+    seleccionPrioridad.value = '';
 }
 
+// FUNCION MOSTRAR TAREAS DE LISTA ==========================================================================================
 export function mostrarTareasDeLista(idLista) {
     listaTareas.innerHTML = '';
 

@@ -13,3 +13,13 @@
 li {
     user-select: none;
 }
+
+.alta {
+    background-color: #FF746C;
+}
+.media {
+    background-color: #FFEE8C;
+}
+.baja {
+    background-color: #ADEBB3;
+}

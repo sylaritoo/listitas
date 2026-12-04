@@ -10,6 +10,7 @@ const inputTarea = document.getElementById('add-task');
 const botonAgregar = document.getElementById('send-task');
 const inputLista = document.getElementById('add-list');
 const botonAgregarLista = document.getElementById('send-list');
+const seleccionPrioridad = document.getElementById('prioridad');
 
 // =====================================================================
 
@@ -20,6 +21,9 @@ inputTarea.addEventListener('keydown', function (event) {
     if (event.key === 'Enter') {
         agregarTarea(inputTarea);
     }
+});
+inputTarea.addEventListener('focus', function () {
+    seleccionPrioridad.classList.remove('oculto');
 });
 
 // =====================================================================

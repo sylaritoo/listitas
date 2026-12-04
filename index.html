@@ -12,7 +12,15 @@
         <h1>Lista de tareas</h1>
     </div>
     <div>
+        <div id="creacionDeTareas">
         <input id="add-task" type="text" placeholder="Agrega una tarea">
+        <select id="prioridad" class="oculto">
+            <option value="">Selecciona una prioridad</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+        </select>
+        </div>
         <button id="send-task">Agregar tarea</button>
     </div>
     <ul id="lista"></ul>
