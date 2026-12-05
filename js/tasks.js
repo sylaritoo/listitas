@@ -89,58 +89,50 @@ export function mostrarTarea(tarea) {
         }, 500);
     });
 
+    function asignarPrioridad(prioridad) {
+        tarea.prioridad = prioridad;
+        textoTarea.classList.remove('alta', 'media', 'baja');
+        if (prioridad) {
+            textoTarea.classList.add(prioridad);
+        }
+        guardarTareas(tareas);
+        menuPrioridades.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
+    }
+
     botonPrioridad.addEventListener('click', function (event) {
         event.stopPropagation();
         menuPrioridades.classList.toggle('oculto');
     });
     botonPrioridadNula.addEventListener('click', function (event) {
         event.stopPropagation();
-        tarea.prioridad = null;
-        textoTarea.classList.remove('alta', 'media', 'baja');
-        guardarTareas(tareas);
-        menuPrioridades.classList.add('oculto');
-        menuOpciones.classList.add('oculto');
+        asignarPrioridad(null)
     });
     botonPrioridadAlta.addEventListener('click', function (event) {
         event.stopPropagation();
-        tarea.prioridad = 'alta';
-        textoTarea.classList.remove('media', 'baja');
-        textoTarea.classList.add('alta');
-        guardarTareas(tareas);
-        menuPrioridades.classList.add('oculto');
-        menuOpciones.classList.add('oculto');
+        asignarPrioridad('alta')
     });
     botonPrioridadMedia.addEventListener('click', function (event) {
         event.stopPropagation();
-        tarea.prioridad = 'media';
-        textoTarea.classList.remove('alta', 'baja');
-        textoTarea.classList.add('media');
-        guardarTareas(tareas);
-        menuPrioridades.classList.add('oculto');
-        menuOpciones.classList.add('oculto');
+        asignarPrioridad('media')
     });
     botonPrioridadBaja.addEventListener('click', function (event) {
         event.stopPropagation();
-        tarea.prioridad = 'baja';
-        textoTarea.classList.remove('alta', 'media');
-        textoTarea.classList.add('baja');
-        guardarTareas(tareas);
-        menuPrioridades.classList.add('oculto');
-        menuOpciones.classList.add('oculto');
+        asignarPrioridad('baja')
     });
 
     tareasRecordadas.appendChild(textoTarea);
-    menuOpciones.appendChild(botonEditar);
-    menuOpciones.appendChild(botonEliminar);
-    menuOpciones.appendChild(botonPrioridad);
-    tareasRecordadas.appendChild(botonOpciones);
-    tareasRecordadas.appendChild(menuOpciones)
-    listaTareas.appendChild(tareasRecordadas);
-    menuOpciones.appendChild(menuPrioridades);
     menuPrioridades.appendChild(botonPrioridadNula);
     menuPrioridades.appendChild(botonPrioridadAlta);
     menuPrioridades.appendChild(botonPrioridadMedia);
     menuPrioridades.appendChild(botonPrioridadBaja);
+    menuOpciones.appendChild(botonEditar);
+    menuOpciones.appendChild(botonEliminar);
+    menuOpciones.appendChild(botonPrioridad);
+    menuOpciones.appendChild(menuPrioridades);
+    tareasRecordadas.appendChild(botonOpciones);
+    tareasRecordadas.appendChild(menuOpciones)
+    listaTareas.appendChild(tareasRecordadas);
 }
 
 // ARRASTRAR Y REORDENAR TAREAS ==========================================================================================
