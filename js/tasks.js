@@ -9,10 +9,12 @@ const creacionTareas = document.getElementById('creacionDeTareas');
 let tareaArrastrada = null;
 let temporizadorArrastre = null;
 let movimientos = 0;
+const inputFecha = document.getElementById('fecha');
 
 // FUNCION MOSTRAR TAREA ==========================================================================================
 export function mostrarTarea(tarea) {
 
+    // Crear elementos de la tarea
     const tareasRecordadas = document.createElement('li');
     const botonEliminar = document.createElement('button');
     const botonOpciones = document.createElement('button');
@@ -25,11 +27,22 @@ export function mostrarTarea(tarea) {
     const botonPrioridadAlta = document.createElement('button');
     const botonPrioridadMedia = document.createElement('button');
     const botonPrioridadBaja = document.createElement('button');
+    const botonFechaLimite = document.createElement('button');
+    const botonQuitarFechaLimite = document.createElement('button');
+    const fechaLimite = document.createElement('input');
+    fechaLimite.type = 'date';
+
+    // Configurar elementos de la tarea
+    fechaLimite.classList.add('oculto')
+    fechaLimite.value = tarea.fechaLimite || '';
 
     if (tarea.prioridad) {
         textoTarea.classList.add(tarea.prioridad);
     }
 
+    // Configurar texto de botones y clases
+    botonFechaLimite.textContent = 'Cambiar fecha';
+    botonQuitarFechaLimite.textContent = 'Quitar fecha';
     botonPrioridadNula.textContent = 'Sin prioridad';
     botonPrioridadAlta.textContent = 'Alta';
     botonPrioridadMedia.textContent = 'Media';
@@ -47,6 +60,7 @@ export function mostrarTarea(tarea) {
         tareasRecordadas.classList.add('completada')
     }
 
+    // Agregar eventos a los botones
     botonEliminar.addEventListener('click', eliminarTarea);
     tareasRecordadas.addEventListener('click', completarTarea);
     botonOpciones.addEventListener('click', function (event) {
@@ -81,6 +95,7 @@ export function mostrarTarea(tarea) {
         });
     });
 
+    // Evento para arrastrar la tarea (inicio)
     tareasRecordadas.addEventListener('pointerdown', function (event) {
         event.stopPropagation();
         temporizadorArrastre = setTimeout(function () {
@@ -89,6 +104,7 @@ export function mostrarTarea(tarea) {
         }, 500);
     });
 
+    // Función para asignar prioridad a las tareas
     function asignarPrioridad(prioridad) {
         tarea.prioridad = prioridad;
         textoTarea.classList.remove('alta', 'media', 'baja');
@@ -121,11 +137,38 @@ export function mostrarTarea(tarea) {
         asignarPrioridad('baja')
     });
 
+    // Eventos para cambiar/eliminar la fecha límite de las tareas
+    botonFechaLimite.addEventListener('click', function (event) {
+        event.stopPropagation();
+        fechaLimite.classList.toggle('oculto');
+    });
+
+    fechaLimite.addEventListener('change', function (event) {
+        tarea.fechaLimite = fechaLimite.value;
+        guardarTareas(tareas);
+    });
+
+    fechaLimite.addEventListener('click', function (event) {
+        event.stopPropagation();
+    });
+
+    botonQuitarFechaLimite.addEventListener('click', function (event) {
+        event.stopPropagation();
+        tarea.fechaLimite = null;
+        fechaLimite.value = '';
+        fechaLimite.classList.add('oculto');
+        guardarTareas(tareas);
+    });
+
+    // Agregar elementos al DOM y establecer la estructura de la tarea
     tareasRecordadas.appendChild(textoTarea);
     menuPrioridades.appendChild(botonPrioridadNula);
     menuPrioridades.appendChild(botonPrioridadAlta);
     menuPrioridades.appendChild(botonPrioridadMedia);
     menuPrioridades.appendChild(botonPrioridadBaja);
+    menuOpciones.appendChild(botonFechaLimite);
+    menuOpciones.appendChild(fechaLimite);
+    menuOpciones.appendChild(botonQuitarFechaLimite);
     menuOpciones.appendChild(botonEditar);
     menuOpciones.appendChild(botonEliminar);
     menuOpciones.appendChild(botonPrioridad);
@@ -248,7 +291,8 @@ export function agregarTarea(inputTarea) {
         texto: inputTarea.value.trim(),
         completada: false,
         listaId: listaSeleccionadaId,
-        prioridad: prioridadSeleccionada
+        prioridad: prioridadSeleccionada,
+        fechaLimite: inputFecha.value || null,
     };
 
     mostrarTarea(nuevaTarea);
@@ -257,6 +301,8 @@ export function agregarTarea(inputTarea) {
     inputTarea.value = '';
     seleccionPrioridad.classList.add('oculto');
     seleccionPrioridad.value = '';
+    inputFecha.classList.add('oculto');
+    inputFecha.value = '';
 }
 
 // FUNCION MOSTRAR TAREAS DE LISTA ==========================================================================================

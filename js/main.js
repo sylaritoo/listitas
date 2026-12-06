@@ -11,7 +11,7 @@ const botonAgregar = document.getElementById('send-task');
 const inputLista = document.getElementById('add-list');
 const botonAgregarLista = document.getElementById('send-list');
 const seleccionPrioridad = document.getElementById('prioridad');
-
+const inputFecha = document.getElementById('fecha');
 // =====================================================================
 
 botonAgregar.addEventListener('click', function () {
@@ -24,6 +24,7 @@ inputTarea.addEventListener('keydown', function (event) {
 });
 inputTarea.addEventListener('focus', function () {
     seleccionPrioridad.classList.remove('oculto');
+    inputFecha.classList.remove('oculto');
 });
 
 // =====================================================================
