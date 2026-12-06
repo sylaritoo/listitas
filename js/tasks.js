@@ -29,6 +29,7 @@ export function mostrarTarea(tarea) {
     const botonPrioridadBaja = document.createElement('button');
     const botonFechaLimite = document.createElement('button');
     const botonQuitarFechaLimite = document.createElement('button');
+    const vtoFechaLimite = document.createElement('span');
     const fechaLimite = document.createElement('input');
     fechaLimite.type = 'date';
 
@@ -55,6 +56,9 @@ export function mostrarTarea(tarea) {
     botonEditar.textContent = 'Editar';
     textoTarea.textContent = tarea.texto;
     tareasRecordadas.dataset.id = tarea.id;
+    if (tarea.fechaLimite) {
+        vtoFechaLimite.textContent = ` Vto: ${tarea.fechaLimite}`;
+    }
 
     if (tarea.completada === true) {
         tareasRecordadas.classList.add('completada')
@@ -145,6 +149,8 @@ export function mostrarTarea(tarea) {
 
     fechaLimite.addEventListener('change', function (event) {
         tarea.fechaLimite = fechaLimite.value;
+        vtoFechaLimite.textContent = ` Vto: ${tarea.fechaLimite}`;
+        actualizarUrgencia(tarea, vtoFechaLimite);
         guardarTareas(tareas);
     });
 
@@ -157,11 +163,16 @@ export function mostrarTarea(tarea) {
         tarea.fechaLimite = null;
         fechaLimite.value = '';
         fechaLimite.classList.add('oculto');
+        vtoFechaLimite.textContent = '';
+        actualizarUrgencia(tarea, vtoFechaLimite)
         guardarTareas(tareas);
     });
 
+    actualizarUrgencia(tarea, vtoFechaLimite)
+
     // Agregar elementos al DOM y establecer la estructura de la tarea
     tareasRecordadas.appendChild(textoTarea);
+    tareasRecordadas.appendChild(vtoFechaLimite);
     menuPrioridades.appendChild(botonPrioridadNula);
     menuPrioridades.appendChild(botonPrioridadAlta);
     menuPrioridades.appendChild(botonPrioridadMedia);
@@ -316,4 +327,29 @@ export function mostrarTareasDeLista(idLista) {
     tareasDeLaLista.forEach(function (tarea) {
         mostrarTarea(tarea)
     });
+}
+
+// FUNCION CALCULAR URGENCIA ==========================================================================================
+function calcularUrgencia(tarea) {
+    if (tarea.fechaLimite === null) {
+        return;
+    }
+    const porcentajeTranscurrido = (Date.now() - tarea.id) / (Date.parse(tarea.fechaLimite) - tarea.id) * 100;
+    return porcentajeTranscurrido;
+}
+
+function actualizarUrgencia(tarea, vtoFechaLimite) {
+    vtoFechaLimite.classList.remove('urgente-rojo', 'urgente-amarillo', 'urgente-verde', 'urgente-apagado');
+    const urgencia = calcularUrgencia(tarea);
+    if (urgencia !== undefined) {
+        if (urgencia > 100){
+            vtoFechaLimite.classList.add('urgente-apagado');
+        }
+        else if (urgencia >= 80) {
+            vtoFechaLimite.classList.add('urgente-rojo');
+        }
+        else if (urgencia >= 50) {
+            vtoFechaLimite.classList.add('urgente-amarillo');
+        }
+    }
 }
