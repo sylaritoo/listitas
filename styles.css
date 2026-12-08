@@ -23,3 +23,13 @@ li {
 .baja {
     background-color: #ADEBB3;
 }
+
+.urgente-amarillo {
+    color: #FFEE8C;
+}
+.urgente-rojo {
+    color: #FF746C;
+}
+.urgente-apagado {
+    color: rgba(66, 66, 66, 0.5);
+}
