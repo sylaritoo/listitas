@@ -3,15 +3,23 @@ import { guardarListas, guardarTareas } from './storage.js';
 import { mostrarTareasDeLista, limpiarTareas } from './tasks.js'
 
 const listaListas = document.getElementById('listas');
+const mensajeMain = document.getElementById('mensaje-inicial');
+const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
+const sidebar = document.querySelector('.sidebar');
+const botonSidebar = document.getElementById('boton-sidebar');
 
 export function mostrarLista(lista) {
 
     const listasRecordadas = document.createElement('li');
     const botonEliminarListas = document.createElement('button')
     const botonOpciones = document.createElement('button');
+    botonOpciones.classList.add('boton-opciones-lista')
     const botonEditar = document.createElement('button');
     const menuOpciones = document.createElement('div');
     const textoLista = document.createElement('span');
+    textoLista.classList.add('texto-lista');
+    const circuloLista = document.createElement('span');
+    const incialesListaElemento= document.createElement('span');
 
     menuOpciones.classList.add('oculto');
     listasRecordadas.dataset.id = lista.id;
@@ -19,10 +27,23 @@ export function mostrarLista(lista) {
     botonEliminarListas.textContent = 'Eliminar';
     botonOpciones.textContent = '⁝';
     botonEditar.textContent = 'Editar';
+
+    
+
+    const palabrasLista = lista.nombre.split(' ')
+    const inicialesLista = palabrasLista.map(function(nombreDeLista) {
+        return nombreDeLista.charAt(0)
+    }).join('');
+    incialesListaElemento.textContent = inicialesLista;
+    incialesListaElemento.classList.add('iniciales-lista');
+
     listasRecordadas.addEventListener('click', function () {
         seleccionarLista(lista.id)
         mostrarTareasDeLista(lista.id)
+        mensajeMain.classList.add('oculto')
+        tareasMain.classList.remove('oculto')
     });
+
     botonEliminarListas.addEventListener('click', eliminarLista);
 
     botonOpciones.addEventListener('click', function (event) {
@@ -60,6 +81,7 @@ export function mostrarLista(lista) {
 
     listaListas.appendChild(listasRecordadas);
     listasRecordadas.appendChild(textoLista);
+    listasRecordadas.appendChild(incialesListaElemento);
     listasRecordadas.appendChild(botonOpciones);
     menuOpciones.appendChild(botonEliminarListas);
     menuOpciones.appendChild(botonEditar);
@@ -82,6 +104,8 @@ function eliminarLista(event) {
     if (listaSeleccionadaId === idLista) {
         seleccionarLista(null)
         limpiarTareas()
+        mensajeMain.classList.remove('oculto')
+        tareasMain.classList.add('oculto')
     }
 
     actualizarTareas(tareasActualizadas);
@@ -108,3 +132,7 @@ export function crearLista(inputLista) {
     mostrarLista(nuevaLista);
     inputLista.value = '';
 }
+
+botonSidebar.addEventListener('click', function () {
+    sidebar.classList.toggle('abierta')
+})

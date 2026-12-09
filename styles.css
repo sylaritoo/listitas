@@ -33,3 +33,71 @@ li {
 .urgente-apagado {
     color: rgba(66, 66, 66, 0.5);
 }
+
+.nav {
+    background-color: var(--color-fondo-oscuro);
+}
+.sidebar {
+width: 60px;
+background-color: var(--color-fondo-oscuro);
+}
+.contenedor-sidebar {
+    width: 60px;
+    flex-shrink: 0;
+    position: relative;
+}
+.sidebar.abierta {
+    width: 250px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.sidebar:not(.abierta) .texto-lista, .sidebar:not(.abierta) .boton-opciones-lista, .sidebar:not(.abierta) .contenedor-crear-lista {
+     display: none;
+}
+.sidebar:not(.abierta) #listas {
+    list-style: none;
+}
+#listas {
+    padding-left: 3px;
+    margin-left: 3px;
+    overflow-y: auto;
+    height: calc(100vh - 103px);
+}
+.sidebar.abierta .iniciales-lista {
+    display: none;
+}
+.titulo-sidebar {
+    margin-bottom: 0px;
+}
+
+.contenedor-principal {
+    position: relative;
+}
+
+.iniciales-lista {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    font-weight: 600;
+    background-color: var(--color-fondo-medio);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+
+/* ========================================================================================================== */
+
+:root {
+    --color-fondo: #c1a7e9;
+    --color-fondo-medio: #e0b6ff;
+    --color-fondo-oscuro: #a17cd9;
+}
+
+body {
+    background-color: var(--color-fondo);
+    font-family: 'Roboto', sans-serif;
+}
