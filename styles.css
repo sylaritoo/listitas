@@ -1,19 +1,43 @@
-.completada {
-    text-decoration: line-through;
+/* VARIABLES============================================================================================== */
+:root {
+    --color-fondo: #c1a7e9;
+    --color-fondo-medio: #e0b6ff;
+    --color-fondo-oscuro: #a17cd9;
 }
 
-.oculto {
-    display: none;
+/* ESTILOS GENERALES ===================================================================================== */
+body {
+    background-color: var(--color-fondo);
+    font-family: 'Mulish', sans-serif;
 }
 
-.arrastrando {
-    opacity: 0.5;
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+.contenedor-principal {
+    position: relative;
 }
 
 li {
     user-select: none;
 }
 
+/* UTILIDADES ============================================================================================ */
+.oculto {
+    display: none;
+}
+
+/* TAREAS ================================================================================================ */
+.completada {
+    text-decoration: line-through;
+}
+
+.arrastrando {
+    opacity: 0.5;
+}
+
+/* Prioridades */
 .alta {
     background-color: #FF746C;
 }
@@ -24,6 +48,7 @@ li {
     background-color: #ADEBB3;
 }
 
+/* Vencimiento y urgencia */
 .urgente-amarillo {
     color: #FFEE8C;
 }
@@ -34,45 +59,52 @@ li {
     color: rgba(66, 66, 66, 0.5);
 }
 
+/* HEADER ================================================================================================ */
 .nav {
     background-color: var(--color-fondo-oscuro);
 }
+
+.buscador-input {
+    padding: 0;
+    width: 0px;
+    transition: width 0.3s;
+}
+
+.buscador-input.despliegue {
+    width: 228px;
+}
+
+/* ASIDE ================================================================================================ */
+
+/* Estructura y comportamientos */
 .sidebar {
 width: 60px;
 background-color: var(--color-fondo-oscuro);
 }
+
 .contenedor-sidebar {
     width: 60px;
     flex-shrink: 0;
     position: relative;
 }
+
 .sidebar.abierta {
     width: 250px;
     position: absolute;
     left: 0;
     top: 0;
 }
-.sidebar:not(.abierta) .texto-lista, .sidebar:not(.abierta) .boton-opciones-lista, .sidebar:not(.abierta) .contenedor-crear-lista {
-     display: none;
-}
-.sidebar:not(.abierta) #listas {
-    list-style: none;
-}
+
+/* Elementos internos */
 #listas {
     padding-left: 3px;
     margin-left: 3px;
     overflow-y: auto;
     height: calc(100vh - 103px);
 }
-.sidebar.abierta .iniciales-lista {
-    display: none;
-}
+
 .titulo-sidebar {
     margin-bottom: 0px;
-}
-
-.contenedor-principal {
-    position: relative;
 }
 
 .iniciales-lista {
@@ -88,16 +120,13 @@ background-color: var(--color-fondo-oscuro);
     margin-top: 5px;
 }
 
-
-/* ========================================================================================================== */
-
-:root {
-    --color-fondo: #c1a7e9;
-    --color-fondo-medio: #e0b6ff;
-    --color-fondo-oscuro: #a17cd9;
+.sidebar.abierta .iniciales-lista {
+    display: none;
 }
 
-body {
-    background-color: var(--color-fondo);
-    font-family: 'Roboto', sans-serif;
+.sidebar:not(.abierta) .texto-lista, .sidebar:not(.abierta) .boton-opciones-lista, .sidebar:not(.abierta) .contenedor-crear-lista {
+     display: none;
+}
+.sidebar:not(.abierta) #listas {
+    list-style: none;
 }

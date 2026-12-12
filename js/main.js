@@ -5,13 +5,15 @@ import { crearLista, mostrarLista } from './lists.js';
 
 // =====================================================================
 
-
 const inputTarea = document.getElementById('add-task');
 const botonAgregar = document.getElementById('send-task');
 const inputLista = document.getElementById('add-list');
 const botonAgregarLista = document.getElementById('send-list');
 const seleccionPrioridad = document.getElementById('prioridad');
 const inputFecha = document.getElementById('fecha');
+const inputHeader = document.getElementById('input-header');
+const botonHeader = document.getElementById('boton-header')
+
 // =====================================================================
 
 botonAgregar.addEventListener('click', function () {
@@ -40,7 +42,6 @@ inputLista.addEventListener('keydown', function (event) {
 
 // =====================================================================
 
-
 establecerTareas(cargarTareas());
 
 establecerListas(cargarListas());
@@ -48,3 +49,9 @@ establecerListas(cargarListas());
 listas.forEach(function (lista) {
     mostrarLista(lista);
 });
+
+// ======================================================================
+
+botonHeader.addEventListener('click', function () {
+    inputHeader.classList.toggle('despliegue')
+})
