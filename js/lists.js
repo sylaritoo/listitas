@@ -7,6 +7,8 @@ const mensajeMain = document.getElementById('mensaje-inicial');
 const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
 const sidebar = document.querySelector('.sidebar');
 const botonSidebar = document.getElementById('boton-sidebar');
+const inputHeader = document.getElementById('input-header');
+const busquedaMain = document.getElementById('resultados-busqueda');
 
 export function mostrarLista(lista) {
 
@@ -28,8 +30,6 @@ export function mostrarLista(lista) {
     botonOpciones.textContent = '⁝';
     botonEditar.textContent = 'Editar';
 
-    
-
     const palabrasLista = lista.nombre.split(' ')
     const inicialesLista = palabrasLista.map(function(nombreDeLista) {
         return nombreDeLista.charAt(0)
@@ -40,6 +40,8 @@ export function mostrarLista(lista) {
     listasRecordadas.addEventListener('click', function () {
         seleccionarLista(lista.id)
         mostrarTareasDeLista(lista.id)
+        inputHeader.value = ""
+        busquedaMain.classList.add('oculto')
         mensajeMain.classList.add('oculto')
         tareasMain.classList.remove('oculto')
     });

@@ -12,7 +12,7 @@ let movimientos = 0;
 const inputFecha = document.getElementById('fecha');
 
 // FUNCION MOSTRAR TAREA ==========================================================================================
-export function mostrarTarea(tarea) {
+export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
 
     // Crear elementos de la tarea
     const tareasRecordadas = document.createElement('li');
@@ -186,7 +186,7 @@ export function mostrarTarea(tarea) {
     menuOpciones.appendChild(menuPrioridades);
     tareasRecordadas.appendChild(botonOpciones);
     tareasRecordadas.appendChild(menuOpciones)
-    listaTareas.appendChild(tareasRecordadas);
+    resultadosBusqueda.appendChild(tareasRecordadas);
 }
 
 // ARRASTRAR Y REORDENAR TAREAS ==========================================================================================
