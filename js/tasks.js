@@ -1,5 +1,5 @@
 // IMPORTACIONES ======================================================================================
-import { tareas, actualizarTareas, listaSeleccionadaId } from './state.js';
+import { tareas, actualizarTareas, listaSeleccionadaId, seleccionarLista } from './state.js';
 import { guardarTareas } from './storage.js';
 
 // VARIABLES ============================================================================================
@@ -10,6 +10,8 @@ let tareaArrastrada = null;
 let temporizadorArrastre = null;
 let movimientos = 0;
 const inputFecha = document.getElementById('fecha');
+const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
+const inputHeader = document.getElementById('input-header');
 
 // FUNCION MOSTRAR TAREA ==========================================================================================
 export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
@@ -66,7 +68,19 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
 
     // Agregar eventos a los botones
     botonEliminar.addEventListener('click', eliminarTarea);
-    tareasRecordadas.addEventListener('click', completarTarea);
+
+    if (resultadosBusqueda === listaTareas) {
+        tareasRecordadas.addEventListener('click', completarTarea);
+    } else {
+        tareasRecordadas.addEventListener('click', function () {
+            seleccionarLista(tarea.listaId)
+            mostrarTareasDeLista(tarea.listaId)
+            resultadosBusqueda.classList.add('oculto')
+            tareasMain.classList.remove('oculto')
+            inputHeader.value = ""
+        });
+    }
+
     botonOpciones.addEventListener('click', function (event) {
         event.stopPropagation();
         menuOpciones.classList.toggle('oculto');
@@ -342,7 +356,7 @@ function actualizarUrgencia(tarea, vtoFechaLimite) {
     vtoFechaLimite.classList.remove('urgente-rojo', 'urgente-amarillo', 'urgente-verde', 'urgente-apagado');
     const urgencia = calcularUrgencia(tarea);
     if (urgencia !== undefined) {
-        if (urgencia > 100){
+        if (urgencia > 100) {
             vtoFechaLimite.classList.add('urgente-apagado');
         }
         else if (urgencia >= 80) {
