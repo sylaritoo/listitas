@@ -1,8 +1,8 @@
 /* VARIABLES============================================================================================== */
 :root {
-    --color-fondo: #c1a7e9;
-    --color-fondo-medio: #e0b6ff;
-    --color-fondo-oscuro: #a17cd9;
+    --color-fondo: #e9d5ff;
+    --color-fondo-medio: #d8b4fe;
+    --color-fondo-oscuro: #c084fc;
 }
 
 /* ESTILOS GENERALES ===================================================================================== */
@@ -61,7 +61,7 @@ li {
 
 /* HEADER ================================================================================================ */
 .nav {
-    background-color: var(--color-fondo-oscuro);
+    background-color: var(--color-fondo-medio);
 }
 
 .buscador-input {
@@ -79,7 +79,7 @@ li {
 /* Estructura y comportamientos */
 .sidebar {
 width: 60px;
-background-color: var(--color-fondo-oscuro);
+background-color: var(--color-fondo-medio);
 }
 
 .contenedor-sidebar {
@@ -112,7 +112,7 @@ background-color: var(--color-fondo-oscuro);
     width: 40px;
     border-radius: 50%;
     font-weight: 600;
-    background-color: var(--color-fondo-medio);
+    background-color: var(--color-fondo-oscuro);
     display: flex;
     justify-content: center;
     align-items: center;

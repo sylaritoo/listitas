@@ -1,14 +1,12 @@
-// IMPORTACIONES ======================================================================================
+// IMPORTACIONES ==================================================================================================
 import { tareas, actualizarTareas, listaSeleccionadaId, seleccionarLista } from './state.js';
 import { guardarTareas } from './storage.js';
 
-// VARIABLES ============================================================================================
+// VARIABLES Y REFERENCIAS AL DOM =================================================================================
 const listaTareas = document.getElementById('lista');
 const seleccionPrioridad = document.getElementById('prioridad');
-const creacionTareas = document.getElementById('creacionDeTareas');
 let tareaArrastrada = null;
 let temporizadorArrastre = null;
-let movimientos = 0;
 const inputFecha = document.getElementById('fecha');
 const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
 const inputHeader = document.getElementById('input-header');
@@ -205,7 +203,6 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
 
 // ARRASTRAR Y REORDENAR TAREAS ==========================================================================================
 document.addEventListener('pointermove', function (event) {
-    console.log('pointermove funciona');
     if (tareaArrastrada === null) {
         clearTimeout(temporizadorArrastre);
         return;
@@ -229,7 +226,7 @@ document.addEventListener('pointermove', function (event) {
     }
 });
 
-document.addEventListener('pointerup', function (event) {
+document.addEventListener('pointerup', function () {
     clearTimeout(temporizadorArrastre);
     if (tareaArrastrada === null) {
         return;
