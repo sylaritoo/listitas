@@ -2,6 +2,7 @@ import { listas, agregarLista, seleccionarLista, actualizarListas, actualizarTar
 import { guardarListas, guardarTareas } from './storage.js';
 import { mostrarTareasDeLista, limpiarTareas } from './tasks.js'
 
+// REFERENCIAS A ELEMENTOS DEL DOM ====================================================================
 const listaListas = document.getElementById('listas');
 const mensajeMain = document.getElementById('mensaje-inicial');
 const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
@@ -10,6 +11,7 @@ const botonSidebar = document.getElementById('boton-sidebar');
 const inputHeader = document.getElementById('input-header');
 const busquedaMain = document.getElementById('resultados-busqueda');
 
+// CREACIÓN Y VISUALIZACIÓN DE LISTAS =================================================================
 export function mostrarLista(lista) {
 
     const listasRecordadas = document.createElement('li');
@@ -20,7 +22,6 @@ export function mostrarLista(lista) {
     const menuOpciones = document.createElement('div');
     const textoLista = document.createElement('span');
     textoLista.classList.add('texto-lista');
-    const circuloLista = document.createElement('span');
     const incialesListaElemento= document.createElement('span');
 
     menuOpciones.classList.add('oculto');
@@ -90,6 +91,7 @@ export function mostrarLista(lista) {
     listasRecordadas.appendChild(menuOpciones);
 }
 
+// ELIMINACIÓN DE LISTAS Y SUS TAREAS =================================================================
 function eliminarLista(event) {
     event.stopPropagation();
 
@@ -119,6 +121,7 @@ function eliminarLista(event) {
     event.currentTarget.closest('li').remove();
 }
 
+// CREACIÓN DE NUEVAS LISTAS ==========================================================================
 export function crearLista(inputLista) {
     if (inputLista.value.trim() === '') {
         return;
@@ -135,6 +138,7 @@ export function crearLista(inputLista) {
     inputLista.value = '';
 }
 
+// APERTURA Y CIERRE DE LA SIDEBAR ====================================================================
 botonSidebar.addEventListener('click', function () {
     sidebar.classList.toggle('abierta')
 })
