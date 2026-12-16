@@ -51,7 +51,8 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     botonPrioridad.textContent = 'Cambiar Prioridad';
     menuOpciones.classList.add('oculto');
     menuPrioridades.classList.add('oculto');
-    botonOpciones.textContent = '⁝'
+    botonOpciones.innerHTML = '<i class="bi bi-three-dots-vertical"></i>';
+    botonOpciones.classList.add('bg-transparent', 'border-0')
     botonEliminar.textContent = 'Eliminar';
     botonEditar.textContent = 'Editar';
     textoTarea.textContent = tarea.texto;
@@ -68,9 +69,9 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     botonEliminar.addEventListener('click', eliminarTarea);
 
     if (resultadosBusqueda === listaTareas) {
-        tareasRecordadas.addEventListener('click', completarTarea);
+        textoTarea.addEventListener('click', completarTarea);
     } else {
-        tareasRecordadas.addEventListener('click', function () {
+        textoTarea.addEventListener('click', function () {
             seleccionarLista(tarea.listaId)
             mostrarTareasDeLista(tarea.listaId)
             resultadosBusqueda.classList.add('oculto')
@@ -261,9 +262,9 @@ document.addEventListener('pointerup', function () {
 
 // FUNCION COMPLETAR TAREA ==========================================================================================
 function completarTarea(event) {
-    event.currentTarget.classList.toggle('completada');
+    event.currentTarget.closest('li').classList.toggle('completada');
 
-    const idTarea = Number(event.currentTarget.dataset.id);
+    const idTarea = Number(event.currentTarget.closest('li').dataset.id);
 
     const tareaEncontrada = tareas.find(function (tarea) {
         return tarea.id === idTarea;

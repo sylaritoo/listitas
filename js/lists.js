@@ -15,9 +15,10 @@ const busquedaMain = document.getElementById('resultados-busqueda');
 export function mostrarLista(lista) {
 
     const listasRecordadas = document.createElement('li');
+    listasRecordadas.classList.add('d-flex', 'justify-content-between', 'me-2')
     const botonEliminarListas = document.createElement('button')
     const botonOpciones = document.createElement('button');
-    botonOpciones.classList.add('boton-opciones-lista')
+    botonOpciones.classList.add('boton-opciones-lista', 'bg-transparent', 'border-0')
     const botonEditar = document.createElement('button');
     const menuOpciones = document.createElement('div');
     const textoLista = document.createElement('span');
@@ -28,7 +29,7 @@ export function mostrarLista(lista) {
     listasRecordadas.dataset.id = lista.id;
     textoLista.textContent = lista.nombre;
     botonEliminarListas.textContent = 'Eliminar';
-    botonOpciones.textContent = '⁝';
+    botonOpciones.innerHTML = '<i class="bi bi-three-dots-vertical"></i>';
     botonEditar.textContent = 'Editar';
 
     const palabrasLista = lista.nombre.split(' ')
@@ -139,6 +140,16 @@ export function crearLista(inputLista) {
 }
 
 // APERTURA Y CIERRE DE LA SIDEBAR ====================================================================
+
+const pantallaGrande = window.matchMedia('(min-width: 992px)');
+
+function ajustarSidebar() {
+    sidebar.classList.toggle('abierta', pantallaGrande.matches);
+}
+
+ajustarSidebar();
+pantallaGrande.addEventListener('change', ajustarSidebar);
+
 botonSidebar.addEventListener('click', function () {
     sidebar.classList.toggle('abierta')
 })

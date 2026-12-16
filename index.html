@@ -35,9 +35,9 @@
                     <p class="titulo-sidebar">LISTAS</p>
                 </div>
                 <button id="boton-sidebar" type="button" class="btn">→</button>
-                <div class="contenedor-crear-lista">
-                    <input id="add-list" type="text" placeholder="Agrega una lista">
-                    <button id="send-list" class="btn btn-light">Crear lista</button>
+                <div class="contenedor-crear-lista p-1">
+                    <input id="add-list" type="text" placeholder="Agrega una lista" class="rounded-2 border-0 text-center">
+                    <button id="send-list" class="btn btn-light bg-transparent border-0">Crear lista</button>
                 </div>
                 <ul id="listas"></ul>
             </aside>
@@ -49,11 +49,11 @@
             </div>
             <div id="tareas-de-lista-seleccionada" class="oculto">
                 <div>
-                    <h1 class="text-center">Tareas</h1>
+                    <h1 class="text-center mt-4">Tareas</h1>
                 </div>
-                <div class="d-flex">
+                <div class="d-flex align-items-center p-2">
                     <div id="creacionDeTareas">
-                        <input id="add-task" type="text" placeholder="Agrega una tarea" class=>
+                        <input id="add-task" type="text" placeholder="Agrega una tarea" class="rounded-2 border-0 text-center py-1">
                         <select id="prioridad" class="oculto">
                             <option value="">Selecciona una prioridad</option>
                             <option value="alta">Alta</option>
@@ -62,7 +62,7 @@
                         </select>
                         <input id="fecha" type="date" class="oculto">
                     </div>
-                    <button id="send-task" class="btn btn-light">Agregar tarea</button>
+                    <button id="send-task" class="btn btn-light bg-transparent border-0">Agregar tarea</button>
                 </div>
                 <ul id="lista"></ul>
             </div>

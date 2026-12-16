@@ -11,6 +11,11 @@ body {
     font-family: 'Mulish', sans-serif;
 }
 
+main {
+    flex: 1;
+    min-width: 0;
+}
+
 h1 {
     font-family: 'Bebas Neue', sans-serif;
 }
@@ -35,6 +40,11 @@ li {
 
 .arrastrando {
     opacity: 0.5;
+}
+
+#add-task {
+    flex: 1;
+    min-width: 0
 }
 
 /* Prioridades */
@@ -77,15 +87,31 @@ li {
 /* ASIDE ================================================================================================ */
 
 /* Estructura y comportamientos */
+
 .sidebar {
 width: 60px;
 background-color: var(--color-fondo-medio);
+transition: width 0.3s;
 }
 
 .contenedor-sidebar {
     width: 60px;
     flex-shrink: 0;
     position: relative;
+}
+
+@media (min-width: 992px) {
+    .contenedor-sidebar {
+        width: 250px;
+    }
+
+    .sidebar.abierta {
+        position: static;
+    }
+
+    #boton-sidebar {
+        display: none;
+    }
 }
 
 .sidebar.abierta {
@@ -122,6 +148,14 @@ background-color: var(--color-fondo-medio);
 
 .sidebar.abierta .iniciales-lista {
     display: none;
+}
+.sidebar.abierta .contenedor-crear-lista {
+    display: flex;
+}
+
+#add-list {
+    flex: 1;
+    min-width: 0;
 }
 
 .sidebar:not(.abierta) .texto-lista, .sidebar:not(.abierta) .boton-opciones-lista, .sidebar:not(.abierta) .contenedor-crear-lista {
