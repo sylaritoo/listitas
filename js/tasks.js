@@ -1,5 +1,5 @@
 // IMPORTACIONES ==================================================================================================
-import { tareas, actualizarTareas, listaSeleccionadaId, seleccionarLista } from './state.js';
+import { tareas, listas, actualizarTareas, listaSeleccionadaId, seleccionarLista } from './state.js';
 import { guardarTareas } from './storage.js';
 
 // VARIABLES Y REFERENCIAS AL DOM =================================================================================
@@ -10,6 +10,7 @@ let temporizadorArrastre = null;
 const inputFecha = document.getElementById('fecha');
 const tareasMain = document.getElementById('tareas-de-lista-seleccionada');
 const inputHeader = document.getElementById('input-header');
+const tituloTareas = document.getElementById('titulo-tareas');
 
 // FUNCION MOSTRAR TAREA ==========================================================================================
 export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
@@ -72,6 +73,9 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
         textoTarea.addEventListener('click', completarTarea);
     } else {
         textoTarea.addEventListener('click', function () {
+            const listaEncontrada = listas.find(lista => lista.id === tarea.listaId);
+
+            tituloTareas.textContent = listaEncontrada.nombre
             seleccionarLista(tarea.listaId)
             mostrarTareasDeLista(tarea.listaId)
             resultadosBusqueda.classList.add('oculto')

@@ -92,6 +92,7 @@ li {
 width: 60px;
 background-color: var(--color-fondo-medio);
 transition: width 0.3s;
+position: relative;
 }
 
 .contenedor-sidebar {
@@ -152,6 +153,11 @@ transition: width 0.3s;
 .sidebar.abierta .contenedor-crear-lista {
     display: flex;
 }
+.sidebar.abierta #boton-sidebar {
+    position: absolute;
+    bottom: 20px;
+    right: 10px;
+}
 
 #add-list {
     flex: 1;
@@ -163,4 +169,10 @@ transition: width 0.3s;
 }
 .sidebar:not(.abierta) #listas {
     list-style: none;
+}
+
+/* MAIN ================================================================================================ */
+#tareas-de-lista-seleccionada {
+    max-width: 900px;
+    margin: 0 auto;
 }

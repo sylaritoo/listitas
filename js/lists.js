@@ -10,6 +10,7 @@ const sidebar = document.querySelector('.sidebar');
 const botonSidebar = document.getElementById('boton-sidebar');
 const inputHeader = document.getElementById('input-header');
 const busquedaMain = document.getElementById('resultados-busqueda');
+const tituloTareas = document.getElementById('titulo-tareas');
 
 // CREACIÓN Y VISUALIZACIÓN DE LISTAS =================================================================
 export function mostrarLista(lista) {
@@ -40,6 +41,7 @@ export function mostrarLista(lista) {
     incialesListaElemento.classList.add('iniciales-lista');
 
     listasRecordadas.addEventListener('click', function () {
+        tituloTareas.textContent = lista.nombre
         seleccionarLista(lista.id)
         mostrarTareasDeLista(lista.id)
         inputHeader.value = ""
@@ -145,6 +147,7 @@ const pantallaGrande = window.matchMedia('(min-width: 992px)');
 
 function ajustarSidebar() {
     sidebar.classList.toggle('abierta', pantallaGrande.matches);
+    actualizarIconoSidebar()
 }
 
 ajustarSidebar();
@@ -152,4 +155,13 @@ pantallaGrande.addEventListener('change', ajustarSidebar);
 
 botonSidebar.addEventListener('click', function () {
     sidebar.classList.toggle('abierta')
+    actualizarIconoSidebar()
 })
+
+function actualizarIconoSidebar() {
+    if (sidebar.classList.contains('abierta')) {
+        botonSidebar.innerHTML = '<i class="bi bi-arrow-left-circle-fill"></i>';
+    } else {
+        botonSidebar.innerHTML = '<i class="bi bi-arrow-right-circle-fill"></i>';
+    }
+}
