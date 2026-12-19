@@ -31,6 +31,7 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     const botonFechaLimite = document.createElement('button');
     const botonQuitarFechaLimite = document.createElement('button');
     const vtoFechaLimite = document.createElement('span');
+    const contenedorOpciones = document.createElement('div');
     const fechaLimite = document.createElement('input');
     fechaLimite.type = 'date';
 
@@ -50,13 +51,14 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     botonPrioridadMedia.textContent = 'Media';
     botonPrioridadBaja.textContent = 'Baja';
     botonPrioridad.textContent = 'Cambiar Prioridad';
-    menuOpciones.classList.add('oculto');
+    menuOpciones.classList.add('oculto', 'menu-opciones-tareas');
     menuPrioridades.classList.add('oculto');
     botonOpciones.innerHTML = '<i class="bi bi-three-dots-vertical"></i>';
     botonOpciones.classList.add('bg-transparent', 'border-0')
     botonEliminar.textContent = 'Eliminar';
     botonEditar.textContent = 'Editar';
     textoTarea.textContent = tarea.texto;
+    tareasRecordadas.classList.add('list-group-item', 'rounded-3', 'mb-2', 'border-0', 'mx-2', 'd-flex', 'justify-content-between', 'tarjeta-tarea');
     tareasRecordadas.dataset.id = tarea.id;
     if (tarea.fechaLimite) {
         vtoFechaLimite.textContent = ` Vto: ${tarea.fechaLimite}`;
@@ -101,6 +103,7 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
 
         const botonGuardar = document.createElement('button');
         botonGuardar.textContent = 'Guardar';
+        botonGuardar.classList.add('boton-guardar');
         tareasRecordadas.appendChild(botonGuardar);
         botonGuardar.addEventListener('click', function (event) {
             event.stopPropagation();
@@ -201,8 +204,9 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     menuOpciones.appendChild(botonEliminar);
     menuOpciones.appendChild(botonPrioridad);
     menuOpciones.appendChild(menuPrioridades);
-    tareasRecordadas.appendChild(botonOpciones);
-    tareasRecordadas.appendChild(menuOpciones)
+    contenedorOpciones.appendChild(botonOpciones);
+    contenedorOpciones.appendChild(menuOpciones);
+    tareasRecordadas.appendChild(contenedorOpciones);
     resultadosBusqueda.appendChild(tareasRecordadas);
 }
 

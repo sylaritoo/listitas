@@ -50,12 +50,18 @@ li {
 /* Prioridades */
 .alta {
     background-color: #FF746C;
+    border-radius: 25px;
+    padding: 2px 5px;
 }
 .media {
     background-color: #FFEE8C;
+    border-radius: 25px;
+    padding: 2px 5px;
 }
 .baja {
     background-color: #ADEBB3;
+    border-radius: 25px;
+    padding: 2px 5px;
 }
 
 /* Vencimiento y urgencia */
@@ -69,6 +75,44 @@ li {
     color: rgba(66, 66, 66, 0.5);
 }
 
+/* Cada tarea */
+.list-group-item {
+    background-color: var(--color-fondo-medio);
+}
+
+.tarjeta-tarea {
+    position: relative;
+}
+
+.menu-opciones-tareas {
+    position: absolute;
+    right: 0;
+    z-index: 10;
+    background-color: var(--color-fondo);
+    width: 180px;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.menu-opciones-tareas button {
+    width: 100%;
+    border: none;
+    background-color: transparent;
+    text-align: start;
+}
+.menu-opciones-tareas button:hover {
+    background-color: var(--color-fondo-medio);
+}
+.menu-opciones-tareas button:active {
+    background-color: var(--color-fondo-medio);
+}
+.boton-guardar {
+    border: none;
+    background-color: var(--color-fondo-oscuro);
+    border-radius: 12px;
+    color: white;
+}
 /* HEADER ================================================================================================ */
 .nav {
     background-color: var(--color-fondo-medio);
@@ -120,6 +164,7 @@ position: relative;
     position: absolute;
     left: 0;
     top: 0;
+    z-index: 20
 }
 
 /* Elementos internos */
