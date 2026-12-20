@@ -80,11 +80,11 @@ li {
     background-color: var(--color-fondo-medio);
 }
 
-.tarjeta-tarea {
+.tarjeta {
     position: relative;
 }
 
-.menu-opciones-tareas {
+.menu-opciones {
     position: absolute;
     right: 0;
     z-index: 10;
@@ -95,16 +95,16 @@ li {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.menu-opciones-tareas button {
+.menu-opciones button {
     width: 100%;
     border: none;
     background-color: transparent;
     text-align: start;
 }
-.menu-opciones-tareas button:hover {
+.menu-opciones button:hover {
     background-color: var(--color-fondo-medio);
 }
-.menu-opciones-tareas button:active {
+.menu-opciones button:active {
     background-color: var(--color-fondo-medio);
 }
 .boton-guardar {
@@ -190,6 +190,18 @@ position: relative;
     align-items: center;
     margin-bottom: 5px;
     margin-top: 5px;
+    flex-shrink: 0
+}
+
+.sidebar:not(.abierta) #listas li {
+    padding-left: 0;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    margin-top: 0 !important;
+}
+
+.sidebar.abierta .list-group-item {
+    background-color: var(--color-fondo-oscuro);
 }
 
 .sidebar.abierta .iniciales-lista {
@@ -214,6 +226,13 @@ position: relative;
 }
 .sidebar:not(.abierta) #listas {
     list-style: none;
+}
+
+.texto-lista {
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 /* MAIN ================================================================================================ */

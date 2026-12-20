@@ -51,14 +51,14 @@ export function mostrarTarea(tarea, resultadosBusqueda = listaTareas) {
     botonPrioridadMedia.textContent = 'Media';
     botonPrioridadBaja.textContent = 'Baja';
     botonPrioridad.textContent = 'Cambiar Prioridad';
-    menuOpciones.classList.add('oculto', 'menu-opciones-tareas');
+    menuOpciones.classList.add('oculto', 'menu-opciones');
     menuPrioridades.classList.add('oculto');
     botonOpciones.innerHTML = '<i class="bi bi-three-dots-vertical"></i>';
     botonOpciones.classList.add('bg-transparent', 'border-0')
     botonEliminar.textContent = 'Eliminar';
     botonEditar.textContent = 'Editar';
     textoTarea.textContent = tarea.texto;
-    tareasRecordadas.classList.add('list-group-item', 'rounded-3', 'mb-2', 'border-0', 'mx-2', 'd-flex', 'justify-content-between', 'tarjeta-tarea');
+    tareasRecordadas.classList.add('list-group-item', 'rounded-3', 'mb-2', 'border-0', 'mx-2', 'd-flex', 'justify-content-between', 'tarjeta');
     tareasRecordadas.dataset.id = tarea.id;
     if (tarea.fechaLimite) {
         vtoFechaLimite.textContent = ` Vto: ${tarea.fechaLimite}`;

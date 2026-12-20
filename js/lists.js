@@ -16,17 +16,18 @@ const tituloTareas = document.getElementById('titulo-tareas');
 export function mostrarLista(lista) {
 
     const listasRecordadas = document.createElement('li');
-    listasRecordadas.classList.add('d-flex', 'justify-content-between', 'me-2')
-    const botonEliminarListas = document.createElement('button')
+    listasRecordadas.classList.add('d-flex', 'justify-content-between', 'me-2', 'list-group-item', 'rounded-3', 'border-0', 'mt-2', 'tarjeta');
+    const botonEliminarListas = document.createElement('button');
     const botonOpciones = document.createElement('button');
-    botonOpciones.classList.add('boton-opciones-lista', 'bg-transparent', 'border-0')
+    botonOpciones.classList.add('boton-opciones-lista', 'bg-transparent', 'border-0');
     const botonEditar = document.createElement('button');
     const menuOpciones = document.createElement('div');
     const textoLista = document.createElement('span');
     textoLista.classList.add('texto-lista');
-    const incialesListaElemento= document.createElement('span');
+    const incialesListaElemento = document.createElement('span');
+    const contenedorOpciones = document.createElement('div');
 
-    menuOpciones.classList.add('oculto');
+    menuOpciones.classList.add('oculto', 'menu-opciones');
     listasRecordadas.dataset.id = lista.id;
     textoLista.textContent = lista.nombre;
     botonEliminarListas.textContent = 'Eliminar';
@@ -60,22 +61,24 @@ export function mostrarLista(lista) {
     botonEditar.addEventListener('click', function (event) {
         event.stopPropagation();
         botonEditar.disabled = true;
+        botonOpciones.classList.add('oculto');
+        menuOpciones.classList.add('oculto');
         const inputEditar = document.createElement('input');
         inputEditar.value = lista.nombre;
         inputEditar.addEventListener('click', function (event) {
             event.stopPropagation();
-
         });
         textoLista.replaceWith(inputEditar)
 
         const botonGuardar = document.createElement('button');
         botonGuardar.textContent = 'Guardar';
-        listasRecordadas.appendChild(botonGuardar);
+        contenedorOpciones.appendChild(botonGuardar);
         botonGuardar.addEventListener('click', function (event) {
             event.stopPropagation();
             if (inputEditar.value.trim() === '') {
                 return;
             }
+            botonOpciones.classList.remove('oculto');
             lista.nombre = inputEditar.value.trim();
             guardarListas(listas);
             textoLista.textContent = lista.nombre;
@@ -88,10 +91,11 @@ export function mostrarLista(lista) {
     listaListas.appendChild(listasRecordadas);
     listasRecordadas.appendChild(textoLista);
     listasRecordadas.appendChild(incialesListaElemento);
-    listasRecordadas.appendChild(botonOpciones);
     menuOpciones.appendChild(botonEliminarListas);
     menuOpciones.appendChild(botonEditar);
-    listasRecordadas.appendChild(menuOpciones);
+    contenedorOpciones.appendChild(botonOpciones);
+    contenedorOpciones.appendChild(menuOpciones);
+    listasRecordadas.appendChild(contenedorOpciones);
 }
 
 // ELIMINACIÓN DE LISTAS Y SUS TAREAS =================================================================
