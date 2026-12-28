@@ -11,6 +11,10 @@ const botonSidebar = document.getElementById('boton-sidebar');
 const inputHeader = document.getElementById('input-header');
 const busquedaMain = document.getElementById('resultados-busqueda');
 const tituloTareas = document.getElementById('titulo-tareas');
+const contenedorPrincipal = document.querySelector('.contenedor-principal');
+
+// VARIABLES =========================================================================================
+let cancelarEdicion = null
 
 // CREACIÓN Y VISUALIZACIÓN DE LISTAS =================================================================
 export function mostrarLista(lista) {
@@ -35,7 +39,7 @@ export function mostrarLista(lista) {
     botonEditar.textContent = 'Editar';
 
     const palabrasLista = lista.nombre.split(' ')
-    const inicialesLista = palabrasLista.map(function(nombreDeLista) {
+    const inicialesLista = palabrasLista.map(function (nombreDeLista) {
         return nombreDeLista.charAt(0)
     }).join('');
     incialesListaElemento.textContent = inicialesLista;
@@ -85,7 +89,15 @@ export function mostrarLista(lista) {
             inputEditar.replaceWith(textoLista);
             botonGuardar.remove();
             botonEditar.disabled = false;
+            cancelarEdicion = null
         });
+        cancelarEdicion = function () {
+            inputEditar.replaceWith(textoLista)
+            botonGuardar.remove()
+            cancelarEdicion = null
+            botonEditar.disabled = false
+            botonOpciones.classList.remove('oculto')
+        }
     });
 
     listaListas.appendChild(listasRecordadas);
@@ -157,7 +169,12 @@ function ajustarSidebar() {
 ajustarSidebar();
 pantallaGrande.addEventListener('change', ajustarSidebar);
 
-botonSidebar.addEventListener('click', function () {
+botonSidebar.addEventListener('click', function (event) {
+    event.stopPropagation()
+    if (sidebar.classList.contains('abierta')
+        && cancelarEdicion != null) {
+        cancelarEdicion()
+    }
     sidebar.classList.toggle('abierta')
     actualizarIconoSidebar()
 })
@@ -169,3 +186,15 @@ function actualizarIconoSidebar() {
         botonSidebar.innerHTML = '<i class="bi bi-arrow-right-circle-fill"></i>';
     }
 }
+
+contenedorPrincipal.addEventListener('click', function (event) {
+    if (!pantallaGrande.matches && !sidebar.contains(event.target)) {
+        if (sidebar.classList.contains('abierta')) {
+            if (cancelarEdicion != null) {
+                cancelarEdicion()
+            }
+            sidebar.classList.toggle('abierta')
+            actualizarIconoSidebar()
+        }
+    }
+})
