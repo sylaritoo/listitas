@@ -253,6 +253,10 @@ position: relative;
     overflow: hidden;
 }
 
+.editando-lista {
+    flex-direction: column;
+}
+
 /* MAIN ================================================================================================ */
 #tareas-de-lista-seleccionada {
     max-width: 900px;

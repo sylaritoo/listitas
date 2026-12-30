@@ -64,6 +64,7 @@ export function mostrarLista(lista) {
 
     botonEditar.addEventListener('click', function (event) {
         event.stopPropagation();
+        listasRecordadas.classList.add('editando-lista');
         botonEditar.disabled = true;
         botonOpciones.classList.add('oculto');
         menuOpciones.classList.add('oculto');
@@ -89,6 +90,7 @@ export function mostrarLista(lista) {
             textoLista.textContent = lista.nombre;
             inputEditar.replaceWith(textoLista);
             botonGuardar.remove();
+            listasRecordadas.classList.remove('editando-lista');
             botonEditar.disabled = false;
             cancelarEdicion = null
         });
@@ -98,6 +100,7 @@ export function mostrarLista(lista) {
             cancelarEdicion = null
             botonEditar.disabled = false
             botonOpciones.classList.remove('oculto')
+            listasRecordadas.classList.remove('editando-lista');
         }
     });
 
