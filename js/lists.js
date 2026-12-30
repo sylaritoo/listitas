@@ -76,6 +76,7 @@ export function mostrarLista(lista) {
 
         const botonGuardar = document.createElement('button');
         botonGuardar.textContent = 'Guardar';
+        botonGuardar.classList.add('boton-guardar');
         contenedorOpciones.appendChild(botonGuardar);
         botonGuardar.addEventListener('click', function (event) {
             event.stopPropagation();
